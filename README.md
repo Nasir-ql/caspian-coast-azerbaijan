@@ -46,15 +46,19 @@ Each notebook writes clean files to `data/processed/` and the next one reads the
 - **Summer composites.** July–September medians reduce, but cannot remove, wind-driven surges on flat coasts.
 - **Manual labels are one person's judgement.** Uncertain points were excluded.
 
-## Data and reproduction
+## Data
 
-All data are public: DAHITI (target 39), NASA G-REALM (lake 270), Sentinel-2 through Google Earth Engine, Dynamic World, ESA WorldCover, and the [Prithvi-EO-2.0 Sen1Floods11 model](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL-Sen1Floods11). Data are not stored in this repository.
+All data are public and free to use:
 
-- **Google Colab:** the notebooks use `MyDrive/caspian-coast/` on Google Drive. Keys are read from Colab Secrets (`DAHITI_API_KEY`, and `GITHUB_TOKEN` for publishing) and never written into code.
-- **Locally:** each notebook falls back to `local_data/caspian-coast/`, or to the folder named in the `CASPIAN_PROJECT` environment variable. The local copy needs the same `data/raw` and `data/processed` layout as the Drive folder. Earth Engine is only contacted when a Sentinel-2 composite is not cached. Prithvi water probabilities are cached after the first run. On Apple silicon it runs on the GPU (MPS) in about two minutes for all 42 site-years.
+- **Sea level:** satellite altimetry from DAHITI (Technical University of Munich) and NASA G-REALM
+- **Satellite images:** Sentinel-2 (European Space Agency, Copernicus programme), accessed through Google Earth Engine
+- **Land-cover maps:** Google Dynamic World and ESA WorldCover
+- **AI model:** [Prithvi-EO-2.0](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL-Sen1Floods11) by NASA and IBM
+
+The notebooks download the data from these sources, so none of it is stored in this repository.
 
 ## Next steps
 
-- Add bathymetry to replace the constant-slope assumption.
+- Add seabed depth data (bathymetry), so projections no longer assume a constant seabed slope.
 - Extend the mapping from six tiles to the whole Azerbaijani coast.
-- Distil Prithvi into a small, fast student model (planned notebook 05).
+- Train a small, fast model that copies Prithvi, so the coast can be monitored on an ordinary laptop (planned notebook 05).
