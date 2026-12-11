@@ -56,9 +56,3 @@ All data are public and free to use:
 - **AI model:** [Prithvi-EO-2.0](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL-Sen1Floods11) by NASA and IBM
 
 The notebooks download the data from these sources, so none of it is stored in this repository.
-
-## Next steps
-
-- Add seabed depth data (bathymetry), so projections no longer assume a constant seabed slope.
-- Extend the mapping from six tiles to the whole Azerbaijani coast.
-- Train a small, fast model that copies Prithvi, so the coast can be monitored on an ordinary laptop (planned notebook 05).
