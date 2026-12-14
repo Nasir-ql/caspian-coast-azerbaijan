@@ -12,6 +12,7 @@ The Caspian Sea has no outlet, so its level is set by what flows in (mostly the 
 - **The foundation model earns its place.** On hand-labelled points where the methods disagree, Prithvi is right 80% of the time (95% CI 70–89%) and the classic MNDWI index only 20%. On easy, random points all methods score about 95–97%.
 - **2031: a further fall of about 1.1 m.** A simple drift-plus-season model beat SARIMA, gradient boosting and an ensemble in rolling-origin backtests. It was chosen on pre-2016 data and confirmed on later data. Its forecast is corrected for a consistent bias: in backtests it underestimated the five-year fall by about 30–40 cm (median 38 cm).
 - **By 2031 the five open sites retreat a further 50–560 m, and by 2050 (if the last decade's trend continues) 180 m to about 2 km.** Within the mapped tiles that exposes roughly 25 km² of seabed by 2031 and about 88 km² by 2050.
+- **The big AI model can be shrunk about 2,600 times.** A small U-Net (121 thousand parameters, 0.5 MB) was trained to copy Prithvi (319 million parameters, about 1.3 GB). It runs about 45 times faster on a laptop CPU. Tested only on coastlines it never saw in training, it gives retreat rates within about 7% of Prithvi's on average (14% at worst). Two honest baselines: training on plain 0/1 masks worked just as well as the "soft label" method, and a simple water index gets retreat rates roughly right but fails on the hard pixels (20% against 77%).
 
 | Site | Retreat 2016→2026 (m) | m of retreat per 1 m of fall (95% CI) | 2031 forecast (m, 90% range) | 2050 trend scenario (m, 90% range) |
 |---|---|---|---|---|
@@ -26,6 +27,8 @@ The 2031 and 2050 columns are additional retreat from the 2026 shoreline, as Mon
 
 An interactive map with the 2016, 2026, 2031 and 2050 shorelines is in [`figures/caspian_shoreline_map.html`](figures/caspian_shoreline_map.html). Download it and open it in a browser.
 
+![Shorelines in 2016 and 2026](figures/02_shoreline_change.png)
+
 ## Notebooks
 
 | Notebook | Question | Methods |
@@ -34,6 +37,7 @@ An interactive map with the 2016, 2026, 2031 and 2050 shorelines is in [`figures
 | [02 Shoreline mapping](notebooks/02_shoreline_mapping.ipynb) | How far has the shoreline moved since 2016, per metre of fall? | Sentinel-2 composites (Earth Engine); Prithvi-EO-2.0, MNDWI, Dynamic World, ESA WorldCover; manual validation; distance- and area-based retreat; regression on level fall |
 | [03 Level forecast](notebooks/03_level_forecast.ipynb) | Where will the level be in five years, and how uncertain is that? | Six methods compared by rolling-origin backtesting (82 origins, validation before 2016, test after); conformal prediction intervals |
 | [04 Retreat projections](notebooks/04_retreat_projections.ipynb) | Where will each shoreline be in 2031 and 2050? | Monte Carlo (10 000 runs) over level fall and retreat rate; exposed seabed; sensitivity to falls up to 10 m; folium map |
+| [05 Distillation](notebooks/05_distillation.ipynb) | Can a tiny model replace the big one and give the same answer? | Knowledge distillation into three small U-Nets; spatial cross-validation (whole sites held out); hand-label tests (McNemar); retreat rates recomputed; hard-label and MNDWI baselines; size and speed |
 
 Each notebook writes clean files to `data/processed/` and the next one reads them.
 
@@ -45,6 +49,13 @@ Each notebook writes clean files to `data/processed/` and the next one reads the
 - **Tiles, not whole bays.** Results describe 10 × 10 km windows, and projected retreat is applied uniformly along each tile's shoreline.
 - **Summer composites.** July–September medians reduce, but cannot remove, wind-driven surges on flat coasts.
 - **Manual labels are one person's judgement.** Uncertain points were excluded.
+- **The small model copies the big one, including its mistakes.** It was checked against the hand labels, but only 56 of them are hard cases, so small differences cannot be detected.
+
+## Future work
+
+- **Seabed depth data.** Using real depth maps of the shallow seabed instead of assuming a constant slope would make the 2050 projections much more reliable.
+- **The whole coast.** Run the small model along all of Azerbaijan's Caspian coast instead of six tiles. It is now fast enough to do this on a laptop.
+- **A second opinion on the labels.** Have another person label the same points, and add labels from another year, to check the accuracy numbers.
 
 ## Data
 
