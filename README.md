@@ -3,6 +3,16 @@ Mapping Azerbaijan's retreating Caspian coastline with satellite altimetry and a
 
 The Caspian Sea has no outlet, so its level is set by what flows in (mostly the Volga) minus what evaporates. Since the mid-2000s it has been falling, and over the last decade the fall has sped up to about 15 cm a year. On a flat coast a small vertical drop moves the shoreline a long way. This project measures how fast the sea is falling, how far Azerbaijan's shoreline has already moved, where it is likely to be in 2031 and 2050, and how sure we can be.
 
+## Why I worked on this
+
+Every year, I hear people talking about how the Caspian Sea is retreating. Over time, it became something almost familiar to hear in Azerbaijan. But I also started noticing it myself during beach seasons. The water seemed to be getting further away from places where it used to be, and areas I remembered being closer to the shoreline were now noticeably farther from it. It made me wonder just how much the sea was actually falling and what these changes meant for Azerbaijan's coastline.
+
+I wanted to go beyond hearing about the problem and actually measure it. How much has the sea level changed? How far has the shoreline moved in different parts of Azerbaijan? Are some coastal areas more vulnerable than others? And, based on the available data, what could the coastline look like in the coming years?
+
+These questions led me to this project, where I used satellite observations, geospatial analysis, forecasting methods, and machine learning to investigate the problem. Along the way, I also wanted to test whether more complex AI models really performed better than simpler approaches. Some of the results challenged my initial expectations, which made the process even more interesting.
+
+Ultimately, this project started with something I had heard about for years and gradually began noticing myself. I wanted to understand it through data, quantify its scale, and explore what might happen if the current trend continues.
+
 ![Projected shoreline retreat by site](figures/04_projected_retreat.png)
 
 ## Key results
